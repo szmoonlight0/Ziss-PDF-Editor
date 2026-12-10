@@ -1,5 +1,5 @@
-name: Ziss_office
-description: My Office app
+name: ziss_office
+description: Ziss Office app
 version: 1.0.0+1
 
 environment:
