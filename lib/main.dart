@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_quill/flutter_quill.dart';
 import 'package:pdf/widgets.dart' as pw;
 import 'package:printing/printing.dart';
@@ -13,7 +14,11 @@ class ZissOffice extends StatelessWidget {
         theme: ThemeData(useMaterial3: true, colorSchemeSeed: Colors.blue),
         localizationsDelegates: const [
           FlutterQuillLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
         ],
+        supportedLocales: const [Locale('en')],
         home: const EditorPage(),
       );
 }
@@ -48,11 +53,17 @@ class _EditorPageState extends State<EditorPage> {
       ),
       body: Column(
         children: [
-          QuillSimpleToolbar(controller: _controller),
+          QuillSimpleToolbar(
+            controller: _controller,
+            config: const QuillSimpleToolbarConfig(),
+          ),
           Expanded(
             child: Padding(
               padding: const EdgeInsets.all(12),
-              child: QuillEditor.basic(controller: _controller),
+              child: QuillEditor.basic(
+                controller: _controller,
+                config: const QuillEditorConfig(),
+              ),
             ),
           ),
         ],
